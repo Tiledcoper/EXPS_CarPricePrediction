@@ -1,4 +1,4 @@
-# 🚗 Car MSRP Predictor
+# Car MSRP Predictor
 
 A Streamlit web application for predicting a vehicle's **Manufacturer's Suggested Retail Price (MSRP)** using the final XGBoost regression model from the project.
 
