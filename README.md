@@ -1,168 +1,78 @@
-# Car MSRP Predictor
+# Car Price Prediction
 
-A Streamlit web application for predicting a vehicle's **Manufacturer's Suggested Retail Price (MSRP)** using the final XGBoost regression model from the project.
+This project uses Machine Learning to predict the price of a car based on its features.
 
-## Project Structure
+## Project Idea
 
-```text
-car_price_prediction/
-│
-├── app.py
-├── car_price_prediction.pkl
-├── data.csv
-├── requirements.txt
-└── README.md
-```
+The model learns from car data and predicts the **MSRP (Manufacturer's Suggested Retail Price)** of a car.
 
-## Overview
+The project includes:
+- Data cleaning and preprocessing
+- Feature engineering
+- Data visualization
+- Machine Learning regression models
+- Model evaluation
+- A simple Streamlit web app for price prediction
 
-The application provides a single-page interface where the user builds a vehicle profile and receives an estimated MSRP.
+## Machine Learning
 
-The interface is organized into three sections:
+Several regression models were tested, including:
+- Linear Regression
+- Random Forest
+- XGBoost
+- CatBoost
 
-### 1. Vehicle Identity
+The **XGBoost model** gave the best results in this project, so it was used in the Streamlit application.
+
+## Streamlit App
+
+The Streamlit app allows you to select car information from the available dataset and predict its estimated price.
+
+For example, you can select:
 - Make
 - Model
-- Model Year
-
-### 2. Vehicle Specifications
-- Fuel Type
-- Engine Horsepower
-- Cylinders
-- Number of Doors
-- Transmission
+- Year
+- Engine Fuel Type
+- Transmission Type
 - Driven Wheels
 - Vehicle Size
 - Vehicle Style
 
-### 3. Efficiency & Market Information
-- Market Category
-- Highway MPG
-- City MPG
+Other numerical specifications can also be entered, such as:
+- Engine HP
+- Engine Cylinders
+- MPG
 - Popularity
 
-The app also shows a **Vehicle Preview** before prediction.
+## Files
 
-## Machine Learning Model
+- `car_price_prediction.ipynb` - The Jupyter Notebook containing the full project.
+- `data.csv` - The car dataset used by the Streamlit app.
+- `model.pkl` - The trained XGBoost model.
+- `app.py` - The Streamlit application.
+- `requirements.txt` - The required Python libraries.
 
-The deployment artifact is:
+## How to Run
 
-```text
-car_price_prediction.pkl
-```
-
-The model is a trained **XGBoost Regressor** inside a scikit-learn `Pipeline`.
-
-The model uses 17 input features:
-
-```text
-Make
-Model
-Year
-Engine Fuel Type
-Engine HP
-Engine Cylinders
-Transmission Type
-Driven_Wheels
-Number of Doors
-Market Category
-Vehicle Size
-Vehicle Style
-highway MPG
-city mpg
-Popularity
-HP_Per_Cylinder
-Avg_MPG
-```
-
-## Feature Engineering
-
-Two derived features are calculated before prediction:
-
-```text
-HP_Per_Cylinder = Engine HP / Engine Cylinders
-Avg_MPG = (city mpg + highway MPG) / 2
-```
-
-These are the same engineered features used by the trained deployment model.
-
-## Prediction Workflow
-
-The application:
-
-1. Loads `car_price_prediction.pkl` with `joblib`.
-2. Loads `data.csv`.
-3. Uses the selected vehicle information to construct a single prediction row.
-4. Calculates `HP_Per_Cylinder` and `Avg_MPG`.
-5. Sends the row to the trained XGBoost pipeline.
-6. Displays the estimated MSRP.
-
-## Data
-
-The dataset contains vehicle specifications and `MSRP` as the target variable.
-
-The project should be described as:
-
-> **Car MSRP Prediction**
-
-It is **not** a complete used-car valuation system because the dataset does not contain variables such as:
-
-- Odometer mileage
-- Vehicle condition
-- Accident history
-- Ownership history
-- Service history
-- Geographic market
-
-## Requirements
-
-Install the required packages with:
+Install the required libraries:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-The main dependencies are:
-
-- Streamlit
-- Pandas
-- NumPy
-- Scikit-learn
-- XGBoost
-- Joblib
-
-## Run the Application
-
-Open a terminal inside the project folder and run:
+Then run the Streamlit app:
 
 ```bash
 streamlit run app.py
 ```
 
-For an Anaconda environment, you can also run:
+The app will open in your browser.
 
-```bash
-python -m streamlit run app.py
-```
+## Real-World Use
 
-## Model Artifact
+A car price prediction system can be useful for:
+- Car dealerships
+- Online car marketplaces
+- Customers who want to estimate a fair car price
+- Supporting pricing decisions
 
-The application expects the following files to be in the same directory:
-
-```text
-app.py
-car_price_prediction.pkl
-data.csv
-```
-
-The trained model is loaded with:
-
-```python
-joblib.load(MODEL_PATH)
-```
-
-## Notes
-
-- The application predicts MSRP in USD.
-- The prediction depends on the vehicle attributes entered by the user.
-- The interface is designed for local Streamlit execution and GitHub deployment.
